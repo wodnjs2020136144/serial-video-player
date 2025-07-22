@@ -23,6 +23,7 @@
     "files": [
       "!node_modules/*/{test,__tests__,examples,docs}",
       "!assets/video/**",
+      "!assets/img/**",
       "**/*"
     ],
     "win": {
