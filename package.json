@@ -22,13 +22,12 @@
   "build": {
     "asar": true,
     "files": [
+      "**/*",                                  
       "!node_modules/*/{test,__tests__,examples,docs}",
-      "!assets/video/**",
-      "!assets/img/**",
-      "**/*"
+      "!assets/video/**/*"       ,
+      "!assets/img/**/*"           
     ],
-    "win": {
-      "target": "portable"
-    }
+    "win": { "target": "portable" }
   }
+
 }
