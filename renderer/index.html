@@ -1,4 +1,8 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
-<h1>hello</h1>
-<script src="renderer.js"></script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;height:100%}
+#standby,#player{width:100%;height:100%;object-fit:contain}
+</style></head><body>
+<img id="standby" src="../assets/img/standby.jpg">
+<video id="player" playsinline hidden></video>
+<script type="module" src="renderer.js"></script>
 </body></html>
