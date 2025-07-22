@@ -1,0 +1,15 @@
+{
+  "signals": {
+    "4": "sweet",
+    "3": "sour",
+    "1": "salty",
+    "2": "bitter"
+  },
+  "videos": {
+    "sweet":  "sweet.mp4",
+    "sour":   "sour.mp4",
+    "salty":  "salty.mp4",
+    "bitter": "bitter.mp4"
+  },
+  "standbyImage": "standby.jpg"
+}

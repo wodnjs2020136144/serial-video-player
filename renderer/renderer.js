@@ -1,22 +1,27 @@
 // renderer/renderer.js
+import mapping from '../config/mapping.json' assert { type: 'json' };
 
 const standby = document.getElementById('standby');
 const player  = document.getElementById('player');
 
-standby.src = window.paths.img('standby.jpg');
+// helpers
+const V = name => window.paths.video(name);
+const I = name => window.paths.img(name);
 
-const videoMap = {
-  '4': window.paths.video('sample3.mp4'),
-  '3': window.paths.video('sample2.mp4'),
-  '1': window.paths.video('sample4.mp4'),
-  '2': window.paths.video('sample1.mp4')
-};
+// standby 이미지
+standby.src = I(mapping.standbyImage);
 
 let playing = false;
 
 window.api.onSerial(raw => {
-  const src = Object.entries(videoMap).find(([k]) => raw.includes(k))?.[1];
-  if (!src) return;
+  // 신호 문자열에 포함된 키 찾기
+  const code = Object.keys(mapping.signals).find(k => raw.includes(k));
+  if (!code) return;
+
+  const taste = mapping.signals[code];      // sweet | sour | salty | bitter
+  const file  = mapping.videos[taste];      // sweet.mp4 ...
+  const src   = V(file);
+
   if (playing) stop();
   play(src);
 });
@@ -28,12 +33,14 @@ function play(src) {
   player.play();
   playing = true;
 }
+
 function stop() {
   player.pause();
   player.removeAttribute('src');
   player.load();
   player.hidden  = true;
   standby.hidden = false;
-  playing = false;
+  playing        = false;
 }
+
 player.addEventListener('ended', stop);
