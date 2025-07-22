@@ -13,5 +13,8 @@
   "dependencies": {
     "electron": "^37.2.3",
     "serialport": "^13.0.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.0.12"
   }
 }
