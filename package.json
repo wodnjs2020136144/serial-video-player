@@ -4,7 +4,8 @@
   "main": "main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +17,16 @@
   },
   "devDependencies": {
     "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "asar": true,
+    "files": [
+      "!node_modules/*/{test,__tests__,examples,docs}",
+      "!assets/video/**",
+      "**/*"
+    ],
+    "win": {
+      "target": "portable"
+    }
   }
 }
