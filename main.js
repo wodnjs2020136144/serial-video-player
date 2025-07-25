@@ -5,7 +5,7 @@ const net  = require('net');
 
 function createWindow() {
   const win = new BrowserWindow({
-    fullscreen: false,
+    fullscreen: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
