@@ -20,16 +20,22 @@ window.api.onSerial(raw => {
   const file  = mapping.videos[taste];
   const src   = V(file);
 
-  if (playing) stop();
   play(src);
 });
 
 function play(src) {
-  standby.hidden = true;
-  player.src = src;
-  player.hidden = false;
-  player.play();
-  playing = true;
+  if (playing) {
+    player.pause();
+    player.src = src;
+    player.load();
+    player.play();
+  } else {
+    standby.hidden = true;
+    player.src = src;
+    player.hidden = false;
+    player.play();
+    playing = true;
+  }
 }
 
 function stop() {
