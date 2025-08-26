@@ -1,7 +1,21 @@
 <style>
-  html,body{margin:0;height:100%;background:#000;}
-  #standby,#player{width:100%;height:100%;object-fit:cover;}
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+  }
+
+  #standby,
+  #player {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 </style>
 <img id="standby">
 <video id="player" playsinline hidden></video>
 <script type="module" src="renderer.js"></script>
+<script>
+  document.getElementById('player').volume = 1.0;
+</script>
