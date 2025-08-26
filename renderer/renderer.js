@@ -11,10 +11,15 @@ const I = n => window.paths.img(n);
 standby.src = I(mapping.standbyImage);
 
 let playing = false;
+let queue = false;
 
 window.api.onSerial(raw => {
+  if (playing || queue) return; // Ignore new signals while playing or queued
+
   const code  = Object.keys(mapping.signals).find(k => raw.includes(k));
   if (!code) return;
+
+  queue = true;
 
   const taste = mapping.signals[code];
   const file  = mapping.videos[taste];
@@ -24,12 +29,7 @@ window.api.onSerial(raw => {
 });
 
 function play(src) {
-  if (playing) {
-    player.pause();
-    player.src = src;
-    player.load();
-    player.play();
-  } else {
+  if (!playing) {
     standby.hidden = true;
     player.src = src;
     player.hidden = false;
@@ -45,6 +45,7 @@ function stop() {
   player.hidden  = true;
   standby.hidden = false;
   playing        = false;
+  queue          = false;
 }
 
 player.addEventListener('ended', stop);
